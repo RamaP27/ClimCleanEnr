@@ -1,4 +1,34 @@
 # ClimCleanEnr
+
+# AI-Powered Climate & Clean Energy Intelligence (`ClimCleanEnr`)
+
+A modular, Google Cloud-native intelligence platform for **Build 2036** that predicts renewable generation and energy demand, monitors climate risks via Google Earth Engine, measures emissions, and provides evidence-grounded recommendations through Gemini tool-calling agents with human-in-the-loop approval.
+
+## Architecture & Tech Stack
+
+- **Data & Streaming:** BigQuery (GIS/Analytics), Pub/Sub, Dataflow, Cloud Storage, AlloyDB / PostGIS
+- **ML & Forecasting:** Vertex AI, BigQuery ML (`ARIMA_PLUS`), Python, TensorFlow / PyTorch, scikit-learn
+- **Geospatial & Climate:** Google Earth Engine (Dynamic World V1), Google Maps Platform, Solar API
+- **GenAI & Orchestration:** Gemini 2.5 Flash (`google-genai`), RAG Policy Grounding, Tool Calling, Human-in-the-Loop (HITL)
+- **Application Layer:** Cloud Run, Firebase, FastAPI, Streamlit
+
+## Project Structure
+
+```text
+ClimCleanEnr/
+├── README.md
+├── .gitignore
+├── .env.example
+├── requirements.txt
+├── sql/
+│   └── bigquery_setup.sql         # BigQuery dataset, telemetry table & BQML forecast model
+├── backend/
+│   ├── __init__.py
+│   ├── main.py                    # FastAPI server (ingestion, forecasts, HITL action approval)
+│   ├── tools.py                   # Google Cloud tool functions (BigQuery, Earth Engine, Grid Control)
+│   └── agent.py                   # Gemini agent with tool calling & RAG grounding
+└── frontend/
+    └── app.py                     # Streamlit operator dashboard & Gemini Climate Assistant
 climate &amp; clean enegry repr
 The Google Cloud-native stack combines BigQuery, Pub/Sub, Dataflow, Cloud Storage, and AlloyDB/PostGIS for data; Vertex AI, BigQuery ML, Python, TensorFlow/PyTorch, and scikit-learn for ML; Gemini (with RAG and tool calling) for GenAI; Google Earth Engine, Maps, and Solar API for geospatial data; and Cloud Run, Firebase, FastAPI, and Streamlit for applications.   
 Build2036_Climate_Clean_Energy_Submission.pptx
